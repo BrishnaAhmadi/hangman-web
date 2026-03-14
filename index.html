@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guess the Word!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #wordDisplay {
+            font-size: 2em;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+        #message {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 50px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        button {
+            font-size: 1em;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Guess the Word!</h1>
+
+<div id="gameArea">
+    <div id="wordDisplay"></div>
+    <div id="message"></div>
+    <label>Guess a letter: </label>
+    <input type="text" id="letterInput" maxlength="1">
+    <button onclick="guessLetter()">Guess</button>
+    <div id="wrongGuesses">Wrong guesses left: 6</div>
+</div>
+
+<script>
+    const maxGuesses = 6;
+    const word = "THANKYOU"; // Secret word hidden from players
+    let display = Array(word.length).fill("_");
+    let wrongGuesses = 0;
+    let guessedLetters = [];
+
+    // Show initial blanks
+    document.getElementById("wordDisplay").innerText = display.join(" ");
+
+    function guessLetter() {
+        const input = document.getElementById("letterInput");
+        let letter = input.value.toUpperCase();
+        input.value = "";
+
+        if (!letter || guessedLetters.includes(letter)) {
+            document.getElementById("message").innerText = "Enter a new letter!";
+            return;
+        }
+
+        guessedLetters.push(letter);
+
+        if (word.includes(letter)) {
+            for (let i = 0; i < word.length; i++) {
+                if (word[i] === letter) display[i] = letter;
+            }
+            document.getElementById("message").innerText = "✅ Correct guess!";
+        } else {
+            wrongGuesses++;
+            document.getElementById("message").innerText = "❌ Wrong guess!";
+        }
+
+        document.getElementById("wordDisplay").innerText = display.join(" ");
+        document.getElementById("wrongGuesses").innerText = `Wrong guesses left: ${maxGuesses - wrongGuesses}`;
+
+        if (!display.includes("_")) {
+            document.getElementById("message").innerText = `🎉 Congratulations! You guessed "${word}"`;
+            document.getElementById("letterInput").disabled = true;
+        } else if (wrongGuesses >= maxGuesses) {
+            document.getElementById("message").innerText = `💀 Game Over! The word was "${word}"`;
+            document.getElementById("letterInput").disabled = true;
+        }
+    }
+</script>
+
+</body>
+</html>
